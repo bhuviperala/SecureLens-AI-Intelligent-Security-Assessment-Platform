@@ -1,0 +1,1578 @@
+{
+  "meta": {
+    "scan_id": "f660fe03-80ae-4c9b-8c02-d86df87ad014",
+    "target": "http://testaspnet.vulnweb.com/login.aspx",
+    "target_normalized": "http://testaspnet.vulnweb.com/login.aspx",
+    "target_type": "website",
+    "started_at": "2026-06-28T04:59:46.275792+00:00",
+    "completed_at": "2026-06-28T05:00:12.884550+00:00",
+    "status": "completed",
+    "risk_level": "Critical",
+    "risk_score": 1647
+  },
+  "summary": {
+    "critical": 18,
+    "high": 42,
+    "medium": 6,
+    "low": 8,
+    "informational": 3,
+    "total": 77
+  },
+  "technologies": [
+    "Server: Microsoft-IIS/8.5",
+    "ASP.NET: 2.0.50727",
+    "Technology: ASP.NET"
+  ],
+  "open_ports": [
+    {
+      "port": 80,
+      "service": "HTTP",
+      "risk": "Plain HTTP; enforce HTTPS redirect."
+    }
+  ],
+  "certificate": null,
+  "findings": [
+    {
+      "id": "d35e7c17",
+      "name": "Exposed Sensitive File: .env",
+      "severity": "Critical",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/.env",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file '.env' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to '.env'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/.env returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "10e580cc",
+      "name": "Exposed Sensitive File: .env.local",
+      "severity": "Critical",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/.env.local",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file '.env.local' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to '.env.local'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/.env.local returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "a1cb60e9",
+      "name": "Exposed Sensitive File: .env.production",
+      "severity": "Critical",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/.env.production",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file '.env.production' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to '.env.production'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/.env.production returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "963549e7",
+      "name": "Exposed Sensitive File: .env.staging",
+      "severity": "Critical",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/.env.staging",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file '.env.staging' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to '.env.staging'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/.env.staging returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "1f748932",
+      "name": "Exposed Sensitive File: .env.backup",
+      "severity": "Critical",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/.env.backup",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file '.env.backup' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to '.env.backup'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/.env.backup returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "20751b41",
+      "name": "Exposed Sensitive File: .git/config",
+      "severity": "Critical",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/.git/config",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file '.git/config' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to '.git/config'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/.git/config returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "f484b933",
+      "name": "Exposed Sensitive File: .git/HEAD",
+      "severity": "Critical",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/.git/HEAD",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file '.git/HEAD' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to '.git/HEAD'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/.git/HEAD returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "5366743d",
+      "name": "Exposed Sensitive File: .git/COMMIT_EDITMSG",
+      "severity": "Critical",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/.git/COMMIT_EDITMSG",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file '.git/COMMIT_EDITMSG' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to '.git/COMMIT_EDITMSG'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/.git/COMMIT_EDITMSG returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "4ae383bb",
+      "name": "Exposed Sensitive File: wp-config.php",
+      "severity": "Critical",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/wp-config.php",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file 'wp-config.php' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to 'wp-config.php'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/wp-config.php returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "fc8e2763",
+      "name": "Exposed Sensitive File: wp-config.php.bak",
+      "severity": "Critical",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/wp-config.php.bak",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file 'wp-config.php.bak' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to 'wp-config.php.bak'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/wp-config.php.bak returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "40af0914",
+      "name": "Exposed Sensitive File: wp-config.php~",
+      "severity": "Critical",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/wp-config.php~",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file 'wp-config.php~' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to 'wp-config.php~'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/wp-config.php~ returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "56cb0961",
+      "name": "Exposed Sensitive File: database.yml",
+      "severity": "Critical",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/database.yml",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file 'database.yml' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to 'database.yml'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/database.yml returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "d2046a8a",
+      "name": "Exposed Sensitive File: database.php",
+      "severity": "Critical",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/database.php",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file 'database.php' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to 'database.php'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/database.php returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "f4c30888",
+      "name": "Exposed Sensitive File: database.json",
+      "severity": "Critical",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/database.json",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file 'database.json' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to 'database.json'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/database.json returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "221f948b",
+      "name": "Exposed Sensitive File: backup.sql",
+      "severity": "Critical",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/backup.sql",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file 'backup.sql' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to 'backup.sql'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/backup.sql returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "7ff0ce54",
+      "name": "Exposed Sensitive File: dump.sql",
+      "severity": "Critical",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/dump.sql",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file 'dump.sql' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to 'dump.sql'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/dump.sql returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "8acc98ae",
+      "name": "Exposed Sensitive File: db.sql",
+      "severity": "Critical",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/db.sql",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file 'db.sql' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to 'db.sql'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/db.sql returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "f7f1aadf",
+      "name": "Exposed Sensitive File: database.sql",
+      "severity": "Critical",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/database.sql",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file 'database.sql' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to 'database.sql'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/database.sql returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "e9fe1e57",
+      "name": "No HTTPS / Missing HTTPS Redirect",
+      "severity": "High",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx",
+      "evidence": "The target responds on HTTP without redirecting to HTTPS.",
+      "risk_explanation": "All data transmitted between the client and server is unencrypted and can be intercepted on the network.",
+      "attacker_impact": "An adversary on the network path (e.g., public Wi-Fi) can read or modify all data exchanged between users and the site, including login credentials and session tokens.",
+      "business_impact": "Fails PCI-DSS, GDPR, and browser security requirements; degrades SEO ranking.",
+      "recommended_fix": "Enable HTTPS and configure a permanent 301 redirect from HTTP to HTTPS. Add the Strict-Transport-Security header to prevent future plain HTTP connections.",
+      "fix_priority": 1,
+      "remediation_effort": "Medium",
+      "confidence": "High",
+      "references": [
+        "https://letsencrypt.org/",
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Strict-Transport-Security"
+      ],
+      "validation_steps": "After enabling HTTPS, test: curl -I http://{url} and confirm a 301 redirect to https://.",
+      "category": "tls"
+    },
+    {
+      "id": "dfa95664",
+      "name": "Missing Security Header: Content-Security-Policy",
+      "severity": "High",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx",
+      "evidence": "Header 'Content-Security-Policy' was not returned in the HTTP response.",
+      "risk_explanation": "Prevents XSS and data injection by restricting resource origins.",
+      "attacker_impact": "Without a Content Security Policy, an adversary who finds an XSS vector can execute arbitrary scripts in visitors' browsers, potentially stealing session cookies, redirecting users to phishing pages, or exfiltrating data.",
+      "business_impact": "Increases risk of client-side attacks that can compromise visitors or expose business data.",
+      "recommended_fix": "Define a strict CSP policy; start with default-src 'self'.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-secure-headers/",
+        "https://securityheaders.com/",
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers"
+      ],
+      "validation_steps": "After updating your web server or application configuration, re-request http://testaspnet.vulnweb.com/login.aspx and confirm the 'Content-Security-Policy' header is present with the recommended value. Use https://securityheaders.com/ for an independent check.",
+      "category": "headers"
+    },
+    {
+      "id": "1f4d1cc3",
+      "name": "Exposed Sensitive File: config.php",
+      "severity": "High",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/config.php",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file 'config.php' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to 'config.php'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/config.php returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "69831e2a",
+      "name": "Exposed Sensitive File: config.yaml",
+      "severity": "High",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/config.yaml",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file 'config.yaml' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to 'config.yaml'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/config.yaml returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "4b14e839",
+      "name": "Exposed Sensitive File: config.yml",
+      "severity": "High",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/config.yml",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file 'config.yml' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to 'config.yml'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/config.yml returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "fd443a26",
+      "name": "Exposed Sensitive File: config.json",
+      "severity": "High",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/config.json",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file 'config.json' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to 'config.json'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/config.json returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "74c902df",
+      "name": "Exposed Sensitive File: settings.py",
+      "severity": "High",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/settings.py",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file 'settings.py' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to 'settings.py'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/settings.py returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "9957f495",
+      "name": "Exposed Sensitive File: settings.php",
+      "severity": "High",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/settings.php",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file 'settings.php' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to 'settings.php'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/settings.php returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "16bd697a",
+      "name": "Exposed Sensitive File: local_settings.py",
+      "severity": "High",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/local_settings.py",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file 'local_settings.py' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to 'local_settings.py'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/local_settings.py returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "1acbd8cb",
+      "name": "Exposed Sensitive File: application.properties",
+      "severity": "High",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/application.properties",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file 'application.properties' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to 'application.properties'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/application.properties returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "0035ad90",
+      "name": "Exposed Sensitive File: application.yml",
+      "severity": "High",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/application.yml",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file 'application.yml' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to 'application.yml'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/application.yml returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "c610ee80",
+      "name": "Exposed Sensitive File: appsettings.json",
+      "severity": "High",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/appsettings.json",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file 'appsettings.json' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to 'appsettings.json'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/appsettings.json returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "dcd6b5ab",
+      "name": "Exposed Sensitive File: backup.zip",
+      "severity": "High",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/backup.zip",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file 'backup.zip' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to 'backup.zip'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/backup.zip returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "8adee16b",
+      "name": "Exposed Sensitive File: backup.tar.gz",
+      "severity": "High",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/backup.tar.gz",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file 'backup.tar.gz' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to 'backup.tar.gz'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/backup.tar.gz returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "8d29e0c4",
+      "name": "Exposed Sensitive File: site.zip",
+      "severity": "High",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/site.zip",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file 'site.zip' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to 'site.zip'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/site.zip returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "92d4f723",
+      "name": "Exposed Sensitive File: site.tar.gz",
+      "severity": "High",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/site.tar.gz",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file 'site.tar.gz' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to 'site.tar.gz'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/site.tar.gz returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "f93f5fc4",
+      "name": "Exposed Sensitive File: www.zip",
+      "severity": "High",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/www.zip",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file 'www.zip' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to 'www.zip'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/www.zip returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "20b83ad7",
+      "name": "Exposed Sensitive File: html.zip",
+      "severity": "High",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/html.zip",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file 'html.zip' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to 'html.zip'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/html.zip returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "315a2262",
+      "name": "Exposed Sensitive File: public.zip",
+      "severity": "High",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/public.zip",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file 'public.zip' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to 'public.zip'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/public.zip returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "d8b82fe4",
+      "name": "Exposed Sensitive File: .htaccess",
+      "severity": "High",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/.htaccess",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file '.htaccess' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to '.htaccess'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/.htaccess returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "efc101c6",
+      "name": "Exposed Sensitive File: web.config",
+      "severity": "High",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/web.config",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file 'web.config' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to 'web.config'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/web.config returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "51234d35",
+      "name": "Exposed Sensitive File: phpinfo.php",
+      "severity": "High",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/phpinfo.php",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file 'phpinfo.php' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to 'phpinfo.php'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/phpinfo.php returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "9446b873",
+      "name": "Exposed Sensitive File: info.php",
+      "severity": "High",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/info.php",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file 'info.php' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to 'info.php'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/info.php returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "aebace21",
+      "name": "Exposed Sensitive File: test.php",
+      "severity": "High",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/test.php",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file 'test.php' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to 'test.php'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/test.php returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "7102580b",
+      "name": "Exposed Sensitive File: debug.php",
+      "severity": "High",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/debug.php",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file 'debug.php' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to 'debug.php'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/debug.php returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "7548f13d",
+      "name": "Exposed Sensitive File: composer.json",
+      "severity": "High",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/composer.json",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file 'composer.json' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to 'composer.json'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/composer.json returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "cd0cb5e2",
+      "name": "Exposed Sensitive File: package.json",
+      "severity": "High",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/package.json",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file 'package.json' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to 'package.json'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/package.json returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "6d07deb1",
+      "name": "Exposed Sensitive File: Gemfile",
+      "severity": "High",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/Gemfile",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file 'Gemfile' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to 'Gemfile'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/Gemfile returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "98e5147c",
+      "name": "Exposed Sensitive File: requirements.txt",
+      "severity": "High",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/requirements.txt",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file 'requirements.txt' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to 'requirements.txt'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/requirements.txt returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "10423ba9",
+      "name": "Exposed Sensitive File: README.md",
+      "severity": "High",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/README.md",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file 'README.md' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to 'README.md'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/README.md returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "58264374",
+      "name": "Exposed Sensitive File: CHANGELOG.md",
+      "severity": "High",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/CHANGELOG.md",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file 'CHANGELOG.md' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to 'CHANGELOG.md'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/CHANGELOG.md returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "8246a4c1",
+      "name": "Exposed Sensitive File: INSTALL.md",
+      "severity": "High",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/INSTALL.md",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file 'INSTALL.md' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to 'INSTALL.md'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/INSTALL.md returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "edea26d8",
+      "name": "Exposed Sensitive File: logs/error.log",
+      "severity": "High",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/logs/error.log",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file 'logs/error.log' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to 'logs/error.log'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/logs/error.log returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "b93a082d",
+      "name": "Exposed Sensitive File: logs/access.log",
+      "severity": "High",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/logs/access.log",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file 'logs/access.log' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to 'logs/access.log'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/logs/access.log returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "4a0e87e3",
+      "name": "Exposed Sensitive File: logs/debug.log",
+      "severity": "High",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/logs/debug.log",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file 'logs/debug.log' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to 'logs/debug.log'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/logs/debug.log returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "09c9f53a",
+      "name": "Exposed Sensitive File: error_log",
+      "severity": "High",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/error_log",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file 'error_log' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to 'error_log'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/error_log returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "f38385cb",
+      "name": "Exposed Sensitive File: access.log",
+      "severity": "High",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/access.log",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file 'access.log' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to 'access.log'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/access.log returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "f5dc0d53",
+      "name": "Exposed Sensitive File: debug.log",
+      "severity": "High",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/debug.log",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file 'debug.log' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to 'debug.log'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/debug.log returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "6f5e94ec",
+      "name": "Exposed Sensitive File: server-status",
+      "severity": "High",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/server-status",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file 'server-status' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to 'server-status'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/server-status returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "1f07f847",
+      "name": "Exposed Sensitive File: server-info",
+      "severity": "High",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/server-info",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file 'server-info' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to 'server-info'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/server-info returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "bc8073bc",
+      "name": "Exposed Sensitive File: crossdomain.xml",
+      "severity": "High",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/crossdomain.xml",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file 'crossdomain.xml' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to 'crossdomain.xml'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/crossdomain.xml returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "5c19556e",
+      "name": "Exposed Sensitive File: clientaccesspolicy.xml",
+      "severity": "High",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/clientaccesspolicy.xml",
+      "evidence": "HTTP 200 \u2014 Content-Type: text/html; charset=utf-8\nPreview: \r\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0 Transitional//EN\" >\r\n<HTML>\r\n\t<HEAD>\r\n\t\t<title>login</title>\r\n\t\t<meta name=\"vs_showGrid\" content=\"True\">\r\n\t\t<meta name=\"GENERATOR\" Content=\"Microsoft Visu",
+      "risk_explanation": "The file 'clientaccesspolicy.xml' is publicly accessible and may contain credentials, configuration, or source code.",
+      "attacker_impact": "An adversary can download this file and extract credentials, database connection strings, API keys, or other sensitive configuration that could enable broader compromise.",
+      "business_impact": "Exposure of credentials or configuration can lead to full application or infrastructure compromise, data breach, and regulatory penalties.",
+      "recommended_fix": "Immediately remove or restrict access to 'clientaccesspolicy.xml'.\nIf it contains credentials, rotate all exposed secrets immediately.\nUse .htaccess or nginx deny rules to block access to sensitive file patterns.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After removal/restriction, confirm http://testaspnet.vulnweb.com/login.aspx/clientaccesspolicy.xml returns 403 or 404.",
+      "category": "files"
+    },
+    {
+      "id": "cc6534d2",
+      "name": "Missing Security Header: Strict-Transport-Security",
+      "severity": "Medium",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx",
+      "evidence": "Header 'Strict-Transport-Security' was not returned in the HTTP response.",
+      "risk_explanation": "Forces HTTPS connections; prevents protocol downgrade attacks.",
+      "attacker_impact": "Without HSTS, visitors may connect over plain HTTP if the HTTPS URL is not known, exposing credentials and session tokens to network interception on untrusted networks such as public Wi-Fi.",
+      "business_impact": "Increases risk of client-side attacks that can compromise visitors or expose business data.",
+      "recommended_fix": "Add: Strict-Transport-Security: max-age=31536000; includeSubDomains; preload",
+      "fix_priority": 2,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-secure-headers/",
+        "https://securityheaders.com/",
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers"
+      ],
+      "validation_steps": "After updating your web server or application configuration, re-request http://testaspnet.vulnweb.com/login.aspx and confirm the 'Strict-Transport-Security' header is present with the recommended value. Use https://securityheaders.com/ for an independent check.",
+      "category": "headers"
+    },
+    {
+      "id": "160c6620",
+      "name": "Missing Security Header: X-Frame-Options",
+      "severity": "Medium",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx",
+      "evidence": "Header 'X-Frame-Options' was not returned in the HTTP response.",
+      "risk_explanation": "Prevents clickjacking by restricting iframe embedding.",
+      "attacker_impact": "Without X-Frame-Options, the page can be embedded in an invisible iframe on a malicious site, tricking users into performing unintended actions (clickjacking).",
+      "business_impact": "Increases risk of client-side attacks that can compromise visitors or expose business data.",
+      "recommended_fix": "Add: X-Frame-Options: DENY or SAMEORIGIN",
+      "fix_priority": 2,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-secure-headers/",
+        "https://securityheaders.com/",
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers"
+      ],
+      "validation_steps": "After updating your web server or application configuration, re-request http://testaspnet.vulnweb.com/login.aspx and confirm the 'X-Frame-Options' header is present with the recommended value. Use https://securityheaders.com/ for an independent check.",
+      "category": "headers"
+    },
+    {
+      "id": "aec1ae36",
+      "name": "Risky HTTP Method Allowed: TRACE",
+      "severity": "Medium",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx",
+      "evidence": "OPTIONS response Allow: OPTIONS, TRACE, GET, HEAD, POST\nDangerous method detected: TRACE",
+      "risk_explanation": "HTTP TRACE can be abused in cross-site tracing (XST) attacks to steal HTTP headers including cookies.",
+      "attacker_impact": "An adversary could use TRACE to capture HTTP headers from other users' browsers via JavaScript.",
+      "business_impact": "Risk of unauthorized data modification or deletion if methods are not access-controlled.",
+      "recommended_fix": "Disable TRACE in your web server configuration.\nApache: TraceEnable Off\nNginx: add_header X-Trace-Enabled false (or use limit_except)",
+      "fix_priority": 2,
+      "remediation_effort": "Medium",
+      "confidence": "Medium",
+      "references": [
+        "https://owasp.org/www-project-web-security-testing-guide/v42/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/06-Test_HTTP_Methods"
+      ],
+      "validation_steps": "After disabling TRACE, re-run OPTIONS and confirm it is absent from the Allow header.",
+      "category": "api"
+    },
+    {
+      "id": "dc2e45fb",
+      "name": "Server Version Disclosure via 'server' Header",
+      "severity": "Medium",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx",
+      "evidence": "server: Microsoft-IIS/8.5",
+      "risk_explanation": "The server reveals its software version in HTTP response headers. This helps adversaries identify applicable CVEs quickly.",
+      "attacker_impact": "An adversary can use the disclosed version to search for known vulnerabilities in public databases without any intrusive probing.",
+      "business_impact": "Reduces effort required for targeted attacks against known software vulnerabilities.",
+      "recommended_fix": "Remove or suppress the 'server' header in your web server configuration. For Apache: ServerTokens Prod; ServerSignature Off. For Nginx: server_tokens off. For IIS: remove X-Powered-By and X-AspNet-Version headers.",
+      "fix_priority": 3,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-web-security-testing-guide/v42/4-Web_Application_Security_Testing/01-Information_Gathering/02-Fingerprint_Web_Server"
+      ],
+      "validation_steps": "After suppressing the header, make a fresh request and confirm the 'server' header is absent or contains no version information.",
+      "category": "headers"
+    },
+    {
+      "id": "ca99eebd",
+      "name": "Server Version Disclosure via 'x-aspnet-version' Header",
+      "severity": "Medium",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx",
+      "evidence": "x-aspnet-version: 2.0.50727",
+      "risk_explanation": "The server reveals its software version in HTTP response headers. This helps adversaries identify applicable CVEs quickly.",
+      "attacker_impact": "An adversary can use the disclosed version to search for known vulnerabilities in public databases without any intrusive probing.",
+      "business_impact": "Reduces effort required for targeted attacks against known software vulnerabilities.",
+      "recommended_fix": "Remove or suppress the 'x-aspnet-version' header in your web server configuration. For Apache: ServerTokens Prod; ServerSignature Off. For Nginx: server_tokens off. For IIS: remove X-Powered-By and X-AspNet-Version headers.",
+      "fix_priority": 3,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-web-security-testing-guide/v42/4-Web_Application_Security_Testing/01-Information_Gathering/02-Fingerprint_Web_Server"
+      ],
+      "validation_steps": "After suppressing the header, make a fresh request and confirm the 'x-aspnet-version' header is absent or contains no version information.",
+      "category": "headers"
+    },
+    {
+      "id": "bff58ecf",
+      "name": "Framework Version Disclosed via Header: x-aspnet-version",
+      "severity": "Medium",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx",
+      "evidence": "x-aspnet-version: 2.0.50727",
+      "risk_explanation": "The 'x-aspnet-version' header reveals the server-side framework and version.",
+      "attacker_impact": "Version information enables targeted CVE lookups without any further probing.",
+      "business_impact": "Reduces adversary effort for vulnerability research.",
+      "recommended_fix": "Suppress the 'x-aspnet-version' header in your web server or framework configuration.",
+      "fix_priority": 3,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-secure-headers/"
+      ],
+      "validation_steps": "After fix, confirm 'x-aspnet-version' is absent in response headers.",
+      "category": "cms"
+    },
+    {
+      "id": "e2ce4182",
+      "name": "Missing Security Header: X-Content-Type-Options",
+      "severity": "Low",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx",
+      "evidence": "Header 'X-Content-Type-Options' was not returned in the HTTP response.",
+      "risk_explanation": "Prevents MIME-type sniffing attacks.",
+      "attacker_impact": "Without this header, older browsers may guess a file's content type, which could allow a malicious uploaded file to be interpreted as executable script.",
+      "business_impact": "Increases risk of client-side attacks that can compromise visitors or expose business data.",
+      "recommended_fix": "Add: X-Content-Type-Options: nosniff",
+      "fix_priority": 3,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-secure-headers/",
+        "https://securityheaders.com/",
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers"
+      ],
+      "validation_steps": "After updating your web server or application configuration, re-request http://testaspnet.vulnweb.com/login.aspx and confirm the 'X-Content-Type-Options' header is present with the recommended value. Use https://securityheaders.com/ for an independent check.",
+      "category": "headers"
+    },
+    {
+      "id": "e59309e1",
+      "name": "No Rate-Limiting Headers Detected",
+      "severity": "Low",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx",
+      "evidence": "No X-RateLimit-* or Retry-After headers found in the API response.",
+      "risk_explanation": "The absence of rate-limiting headers suggests the API may not enforce request throttling.",
+      "attacker_impact": "Without rate limiting, an adversary can make unlimited automated requests for credential stuffing, scraping, or abuse.",
+      "business_impact": "Risk of API abuse, scraping, and credential stuffing attacks.",
+      "recommended_fix": "Implement rate limiting at the API gateway or application level. Return X-RateLimit-Limit, X-RateLimit-Remaining, and X-RateLimit-Reset headers so clients can self-throttle.",
+      "fix_priority": 3,
+      "remediation_effort": "Medium",
+      "confidence": "Low",
+      "references": [
+        "https://owasp.org/www-project-api-security/"
+      ],
+      "validation_steps": "After implementing rate limiting, confirm headers appear on repeated requests.",
+      "category": "api"
+    },
+    {
+      "id": "96063194",
+      "name": "Reflected Input in Response (Potential Reflection Point)",
+      "severity": "Low",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx/?q=SECTEST-REFLECTION-7x4z&s=SECTEST-REFLECTION-7x4z&search=SECTEST-REFLECTION-7x4z",
+      "evidence": "Safe test string 'SECTEST-REFLECTION-7x4z' was reflected in the page response (unencoded).",
+      "risk_explanation": "User-supplied input is echoed back in the HTTP response without apparent encoding. This is a characteristic pattern of reflected XSS vulnerabilities.",
+      "attacker_impact": "If input is not properly HTML-encoded before output, an adversary could craft a URL containing script code that executes in victims' browsers. This scan only confirms reflection \u2014 manual review is required to confirm XSS.",
+      "business_impact": "Potential for client-side attacks against users who visit crafted URLs.",
+      "recommended_fix": "HTML-encode all user-supplied input before rendering it in page output. Use your framework's built-in escaping (e.g., Jinja2 auto-escape, React JSX). Implement a Content-Security-Policy to reduce XSS impact.",
+      "fix_priority": 3,
+      "remediation_effort": "Medium",
+      "confidence": "Low",
+      "references": [
+        "https://owasp.org/www-community/attacks/xss/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After encoding fixes, confirm the test string is HTML-encoded in the response. Manual code review is recommended to confirm no XSS path exists.",
+      "category": "web"
+    },
+    {
+      "id": "4dd3c96f",
+      "name": "Missing Security Header: Referrer-Policy",
+      "severity": "Low",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx",
+      "evidence": "Header 'Referrer-Policy' was not returned in the HTTP response.",
+      "risk_explanation": "Controls how much referrer information is shared.",
+      "attacker_impact": "Without a Referrer-Policy, the browser may send the full URL (including query parameters that may contain tokens or personal data) to third-party sites in the Referer header.",
+      "business_impact": "Increases risk of client-side attacks that can compromise visitors or expose business data.",
+      "recommended_fix": "Add: Referrer-Policy: strict-origin-when-cross-origin",
+      "fix_priority": 4,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-secure-headers/",
+        "https://securityheaders.com/",
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers"
+      ],
+      "validation_steps": "After updating your web server or application configuration, re-request http://testaspnet.vulnweb.com/login.aspx and confirm the 'Referrer-Policy' header is present with the recommended value. Use https://securityheaders.com/ for an independent check.",
+      "category": "headers"
+    },
+    {
+      "id": "2d0054df",
+      "name": "Missing Security Header: Permissions-Policy",
+      "severity": "Low",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx",
+      "evidence": "Header 'Permissions-Policy' was not returned in the HTTP response.",
+      "risk_explanation": "Controls browser feature access (camera, microphone, geolocation).",
+      "attacker_impact": "Without a Permissions-Policy, third-party scripts loaded on the page may be able to silently activate device features such as the microphone or camera without explicit user consent.",
+      "business_impact": "Increases risk of client-side attacks that can compromise visitors or expose business data.",
+      "recommended_fix": "Add: Permissions-Policy: geolocation=(), microphone=(), camera=()",
+      "fix_priority": 4,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-secure-headers/",
+        "https://securityheaders.com/",
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers"
+      ],
+      "validation_steps": "After updating your web server or application configuration, re-request http://testaspnet.vulnweb.com/login.aspx and confirm the 'Permissions-Policy' header is present with the recommended value. Use https://securityheaders.com/ for an independent check.",
+      "category": "headers"
+    },
+    {
+      "id": "69cd5768",
+      "name": "Missing Security Header: Cross-Origin-Opener-Policy",
+      "severity": "Low",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx",
+      "evidence": "Header 'Cross-Origin-Opener-Policy' was not returned in the HTTP response.",
+      "risk_explanation": "Isolates browsing context from cross-origin documents.",
+      "attacker_impact": "The missing or misconfigured header weakens browser-level security controls, potentially enabling client-side attacks against site visitors.",
+      "business_impact": "Increases risk of client-side attacks that can compromise visitors or expose business data.",
+      "recommended_fix": "Add: Cross-Origin-Opener-Policy: same-origin",
+      "fix_priority": 4,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-secure-headers/",
+        "https://securityheaders.com/",
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers"
+      ],
+      "validation_steps": "After updating your web server or application configuration, re-request http://testaspnet.vulnweb.com/login.aspx and confirm the 'Cross-Origin-Opener-Policy' header is present with the recommended value. Use https://securityheaders.com/ for an independent check.",
+      "category": "headers"
+    },
+    {
+      "id": "759eee51",
+      "name": "Missing Security Header: Cross-Origin-Resource-Policy",
+      "severity": "Low",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx",
+      "evidence": "Header 'Cross-Origin-Resource-Policy' was not returned in the HTTP response.",
+      "risk_explanation": "Controls which origins can load the resource.",
+      "attacker_impact": "The missing or misconfigured header weakens browser-level security controls, potentially enabling client-side attacks against site visitors.",
+      "business_impact": "Increases risk of client-side attacks that can compromise visitors or expose business data.",
+      "recommended_fix": "Add: Cross-Origin-Resource-Policy: same-site",
+      "fix_priority": 4,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-secure-headers/",
+        "https://securityheaders.com/",
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers"
+      ],
+      "validation_steps": "After updating your web server or application configuration, re-request http://testaspnet.vulnweb.com/login.aspx and confirm the 'Cross-Origin-Resource-Policy' header is present with the recommended value. Use https://securityheaders.com/ for an independent check.",
+      "category": "headers"
+    },
+    {
+      "id": "cedddcc4",
+      "name": "Missing Security Header: Cross-Origin-Embedder-Policy",
+      "severity": "Low",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx",
+      "evidence": "Header 'Cross-Origin-Embedder-Policy' was not returned in the HTTP response.",
+      "risk_explanation": "Prevents loading cross-origin resources without explicit permission.",
+      "attacker_impact": "The missing or misconfigured header weakens browser-level security controls, potentially enabling client-side attacks against site visitors.",
+      "business_impact": "Increases risk of client-side attacks that can compromise visitors or expose business data.",
+      "recommended_fix": "Add: Cross-Origin-Embedder-Policy: require-corp",
+      "fix_priority": 5,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-secure-headers/",
+        "https://securityheaders.com/",
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers"
+      ],
+      "validation_steps": "After updating your web server or application configuration, re-request http://testaspnet.vulnweb.com/login.aspx and confirm the 'Cross-Origin-Embedder-Policy' header is present with the recommended value. Use https://securityheaders.com/ for an independent check.",
+      "category": "headers"
+    },
+    {
+      "id": "c9444970",
+      "name": "Open Port: 80/HTTP",
+      "severity": "Informational",
+      "affected_asset": "testaspnet.vulnweb.com:80",
+      "evidence": "TCP connection established to port 80 (HTTP).",
+      "risk_explanation": "Plain HTTP; enforce HTTPS redirect.",
+      "attacker_impact": "An open port 80 increases the attack surface. Adversaries may probe it for known service vulnerabilities or exploit weak credentials.",
+      "business_impact": "Increased attack surface may contribute to unauthorized access or data exposure.",
+      "recommended_fix": "Review whether port 80 needs to be publicly accessible. If not, block it at the firewall/security-group level.",
+      "fix_priority": 5,
+      "remediation_effort": "Medium",
+      "confidence": "High",
+      "references": [
+        "https://www.cisecurity.org/controls/",
+        "https://nvd.nist.gov/"
+      ],
+      "validation_steps": "After applying firewall rules, re-run the port scan and confirm port 80 is no longer reachable from the internet.",
+      "category": "ports"
+    },
+    {
+      "id": "6c36351d",
+      "name": "robots.txt Accessible",
+      "severity": "Informational",
+      "affected_asset": "http://testaspnet.vulnweb.com/robots.txt",
+      "evidence": "HTTP 200 at http://testaspnet.vulnweb.com/robots.txt.\nPreview:\nUser-agent: *",
+      "risk_explanation": "robots.txt and sitemap.xml may reveal interesting internal paths, admin areas, or content that was intended to be hidden from search engines.",
+      "attacker_impact": "An adversary can use these files to discover paths that the owner intended to exclude from search engines, which may include admin areas or sensitive resources.",
+      "business_impact": "Minor information disclosure; useful for reconnaissance.",
+      "recommended_fix": "Review the paths disclosed in these files. Avoid listing sensitive paths in robots.txt \u2014 security through obscurity is not effective, and the Disallow entries are publicly readable.",
+      "fix_priority": 5,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-web-security-testing-guide/v42/4-Web_Application_Security_Testing/01-Information_Gathering/03-Review_Webserver_Metafiles_for_Information_Leakage"
+      ],
+      "validation_steps": "Review paths listed and ensure none expose sensitive resources.",
+      "category": "files"
+    },
+    {
+      "id": "9ee49b26",
+      "name": "API Endpoint Accessible Without Authentication",
+      "severity": "Informational",
+      "affected_asset": "http://testaspnet.vulnweb.com/login.aspx",
+      "evidence": "HTTP 200 returned without any authentication headers in the request.",
+      "risk_explanation": "The base API URL responds without requiring credentials. This may be intentional for public APIs.",
+      "attacker_impact": "Unauthenticated access to API if sensitive data is returned.",
+      "business_impact": "Verify this endpoint is intentionally public and returns only non-sensitive data.",
+      "recommended_fix": "If this endpoint should require authentication, add appropriate auth middleware.",
+      "fix_priority": 5,
+      "remediation_effort": "Medium",
+      "confidence": "Low",
+      "references": [
+        "https://owasp.org/www-project-api-security/"
+      ],
+      "validation_steps": "Review whether the endpoint requires authentication based on the data it returns.",
+      "category": "api"
+    }
+  ]
+}

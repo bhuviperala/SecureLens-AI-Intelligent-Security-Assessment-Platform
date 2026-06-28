@@ -1,0 +1,432 @@
+{
+  "meta": {
+    "scan_id": "209dbd85-00e8-4663-b62d-c0371bc8e6dd",
+    "target": "https://console.groq.com/keys",
+    "target_normalized": "https://console.groq.com/keys",
+    "target_type": "website",
+    "started_at": "2026-06-27T17:16:15.811844+00:00",
+    "completed_at": "2026-06-27T17:16:47.117120+00:00",
+    "status": "completed",
+    "risk_level": "Critical",
+    "risk_score": 119
+  },
+  "summary": {
+    "critical": 0,
+    "high": 3,
+    "medium": 3,
+    "low": 8,
+    "informational": 5,
+    "total": 19
+  },
+  "technologies": [
+    "Server: cloudflare",
+    "Technology: Next.js"
+  ],
+  "open_ports": [
+    {
+      "port": 80,
+      "service": "HTTP",
+      "risk": "Plain HTTP; enforce HTTPS redirect."
+    },
+    {
+      "port": 443,
+      "service": "HTTPS",
+      "risk": "Expected for HTTPS; verify certificate is valid."
+    },
+    {
+      "port": 8080,
+      "service": "HTTP-Alt",
+      "risk": "HTTP alternative port; may expose dev/staging services."
+    },
+    {
+      "port": 8443,
+      "service": "HTTPS-Alt",
+      "risk": "HTTPS alternative port; verify certificate."
+    }
+  ],
+  "certificate": null,
+  "findings": [
+    {
+      "id": "1f51d6dc",
+      "name": "TLS Certificate Could Not Be Retrieved",
+      "severity": "High",
+      "affected_asset": "https://console.groq.com/keys",
+      "evidence": "SSL handshake failed or certificate could not be parsed.",
+      "risk_explanation": "A failed TLS handshake may indicate a misconfigured or invalid certificate.",
+      "attacker_impact": "Visitors cannot establish a secure encrypted connection, leaving data in transit exposed. Browsers will display security warnings.",
+      "business_impact": "Users will see browser security warnings, causing distrust and traffic loss.",
+      "recommended_fix": "Verify the certificate is valid, correctly installed, and the chain is complete.",
+      "fix_priority": 1,
+      "remediation_effort": "Medium",
+      "confidence": "Medium",
+      "references": [
+        "https://letsencrypt.org/docs/"
+      ],
+      "validation_steps": "Re-check TLS using https://www.ssllabs.com/ssltest/ after fixing.",
+      "category": "tls"
+    },
+    {
+      "id": "7651f2c3",
+      "name": "Misconfigured Header: Content-Security-Policy",
+      "severity": "High",
+      "affected_asset": "https://console.groq.com/keys",
+      "evidence": "Content-Security-Policy: default-src 'self' blob:; script-src 'self' 'unsafe-eval' 'unsafe-inline' https://checkout.stripe.com https://js.stripe.com https://maps.googleapis.com https://va.vercel-scripts.com https://cdn.segment.com https://api-iam.intercom.io https://www.google-analytics.com https://web.stytch.com https://js.intercomcdn.com https://vercel.live https://www.googletagmanager.com https://widget.intercom.io https://elements.stytch.com https://api.stytchb2b.groq.com https://telemetry.stytch.com https://js.hsforms.net https://challenges.cloudflare.com/ https://*.posthog.com https://static.cloudflareinsights.com https://api.consentjs.datagrail.io https://googleads.g.doubleclick.net https://google.com https://*.datagrail.io https://*.googlesyndication.com https://connect.facebook.net https://static.ads-twitter.com https://ads-twitter.com https://ads-api.twitter.com https://analytics.twitter.com https://chat.cdn-plain.com https://www.redditstatic.com https://snap.licdn.com; style-src 'self' 'unsafe-inline' https://static.intercomassets.com https://fonts.googleapis.com https://*.posthog.com; img-src 'self' https://*.stripe.com https: data: *.groq.com *.googleusercontent.com avatars.githubusercontent.com https://*.posthog.com https://static.ads-twitter.com https://ads-twitter.com https://ads-api.twitter.com https://analytics.twitter.com https://snap.licdn.com https://px.ads.linkedin.com https://px.ads.linkedin.com/wa https://px4.ads.linkedin.com https://p.adsymptotic.com https://cdn.linkedin.oribi.io https://gw.linkedin.oribi.io https://dc.ads.linkedin.com https://sjs.bizographics.com https://prod-uk-services-workspac-workspacefilespublicbuck-vs4gjqpqjkh6.s3.amazonaws.com https://prod-uk-services-attachm-attachmentsbucket28b3ccf-uwfssb4vt2us.s3.eu-west-2.amazonaws.com https://i0.wp.com *; connect-src 'self' https://api.groq.com https://api.us.groqcloud.com https://api.me-central-1.groqcloud.com https://api.eu.groqcloud.com https://api.ca.groqcloud.com https://api.au.groqcloud.com https://api.stytch.com https://api.stytch.groq.com https://checkout.stripe.com https://api.stripe.com https://maps.googleapis.com http://localhost:8080 https://widget.intercom.io https://www.googletagmanager.com https://api.segment.io https://accounts.google.com https://test.stytch.com https://api.stytch.groqcloud.net https://api.stytchb2b.groqcloud.net https://api.stytchb2b.groq.com https://lh3.googleusercontent.com https://downloads.intercomcdn.com https://va.vercel-scripts.com https://api.segment.io https://api-iam.intercom.io https://*.intercom-messenger.com wss://*.intercom-messenger.com wss://widget.intercom.io https://www.google-analytics.com https://api.groqcloud.com https://api.groq.com https://api.groqcloud.net https://api.groqcloud.dev http://localhost:8000 https://vercel.live wss://nexus-websocket-a.intercom.io https://web.stytch.com https://elements.stytch.com https://telemetry.stytch.com https://rawcdn.githack.com https://js.hsforms.net https://gste.groq.io https://forms.hsforms.com https://challenges.cloudflare.com/ https://fonts.googleapis.com https://*.posthog.com https://*.algolia.net https://*.algolianet.com https://*.algolia.io https://*.datagrail.io https://www.facebook.com https://static.ads-twitter.com https://ads-twitter.com https://ads-api.twitter.com https://analytics.twitter.com https://snap.licdn.com https://px.ads.linkedin.com https://px.ads.linkedin.com/wa https://px4.ads.linkedin.com https://p.adsymptotic.com https://cdn.linkedin.oribi.io https://gw.linkedin.oribi.io https://dc.ads.linkedin.com https://sjs.bizographics.com https://groqstatus.com https://pixel-config.reddit.com https://chat.uk.plain.com https://prod-uk-services-attachm-attachmentsuploadbucket2-1l2e4906o2asm.s3.eu-west-2.amazonaws.com; font-src 'self' https: data: https://*.posthog.com; frame-src 'self' https://www.youtube.com https://checkout.stripe.com https://js.stripe.com https://hooks.stripe.com https://intercom-sheets.com https://forms.hsforms.com/ https://www.google.com https://challenges.cloudflare.com/ https://www.googletagmanager.com; object-src 'self' data:; base-uri 'none'; form-action 'self' https://groq.instatus.com https://forms.hsforms.com https://test.stytch.com https://api.stytch.groqcloud.net https://api.stytch.com https://api.stytch.groq.com https://api.stytchb2b.groqcloud.net https://api.stytchb2b.groq.com https://community.groq.com; worker-src 'self' blob: data:; media-src 'self' blob: https://*.posthog.com; \u2014 CSP contains both 'unsafe-inline' and 'unsafe-eval', severely weakening XSS protection.",
+      "risk_explanation": "Prevents XSS and data injection by restricting resource origins.",
+      "attacker_impact": "Without a Content Security Policy, an adversary who finds an XSS vector can execute arbitrary scripts in visitors' browsers, potentially stealing session cookies, redirecting users to phishing pages, or exfiltrating data.",
+      "business_impact": "Increases risk of client-side attacks that can compromise visitors or expose business data.",
+      "recommended_fix": "Define a strict CSP policy; start with default-src 'self'.",
+      "fix_priority": 1,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-secure-headers/",
+        "https://securityheaders.com/",
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers"
+      ],
+      "validation_steps": "After updating your web server or application configuration, re-request https://console.groq.com/keys and confirm the 'Content-Security-Policy' header is present with the recommended value. Use https://securityheaders.com/ for an independent check.",
+      "category": "headers"
+    },
+    {
+      "id": "930c9593",
+      "name": "Exposed Admin Panel (No Auth Required): /login",
+      "severity": "High",
+      "affected_asset": "https://console.groq.com/login",
+      "evidence": "HTTP 200 at https://console.groq.com/login \u2014 no authentication challenge observed.",
+      "risk_explanation": "An admin panel is accessible without credentials from the public internet.",
+      "attacker_impact": "An adversary can access administrative functionality directly, potentially managing users, content, configuration, or server state without any credentials.",
+      "business_impact": "Complete administrative compromise of the application may be possible.",
+      "recommended_fix": "Immediately restrict access to this admin panel. Require strong authentication and limit access to internal/VPN IPs only.",
+      "fix_priority": 1,
+      "remediation_effort": "Medium",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-top-ten/"
+      ],
+      "validation_steps": "Confirm admin path is inaccessible from external IPs after applying firewall restrictions.",
+      "category": "files"
+    },
+    {
+      "id": "97ef9472",
+      "name": "Missing Security Header: X-Frame-Options",
+      "severity": "Medium",
+      "affected_asset": "https://console.groq.com/keys",
+      "evidence": "Header 'X-Frame-Options' was not returned in the HTTP response.",
+      "risk_explanation": "Prevents clickjacking by restricting iframe embedding.",
+      "attacker_impact": "Without X-Frame-Options, the page can be embedded in an invisible iframe on a malicious site, tricking users into performing unintended actions (clickjacking).",
+      "business_impact": "Increases risk of client-side attacks that can compromise visitors or expose business data.",
+      "recommended_fix": "Add: X-Frame-Options: DENY or SAMEORIGIN",
+      "fix_priority": 2,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-secure-headers/",
+        "https://securityheaders.com/",
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers"
+      ],
+      "validation_steps": "After updating your web server or application configuration, re-request https://console.groq.com/keys and confirm the 'X-Frame-Options' header is present with the recommended value. Use https://securityheaders.com/ for an independent check.",
+      "category": "headers"
+    },
+    {
+      "id": "1544eb0c",
+      "name": "Open Port: 8080/HTTP-Alt",
+      "severity": "Medium",
+      "affected_asset": "console.groq.com:8080",
+      "evidence": "TCP connection established to port 8080 (HTTP-Alt).",
+      "risk_explanation": "HTTP alternative port; may expose dev/staging services.",
+      "attacker_impact": "An alternative HTTP port may expose development or staging interfaces that lack production-level security controls.",
+      "business_impact": "Risk of exposing internal or development resources to the public internet.",
+      "recommended_fix": "If not required, close port 8080 at the firewall. If required, apply the same security controls as port 80/443.",
+      "fix_priority": 3,
+      "remediation_effort": "Medium",
+      "confidence": "High",
+      "references": [
+        "https://www.cisecurity.org/controls/",
+        "https://nvd.nist.gov/"
+      ],
+      "validation_steps": "After applying firewall rules, re-run the port scan and confirm port 8080 is no longer reachable from the internet.",
+      "category": "ports"
+    },
+    {
+      "id": "ee906b57",
+      "name": "Open Port: 8443/HTTPS-Alt",
+      "severity": "Medium",
+      "affected_asset": "console.groq.com:8443",
+      "evidence": "TCP connection established to port 8443 (HTTPS-Alt).",
+      "risk_explanation": "HTTPS alternative port; verify certificate.",
+      "attacker_impact": "An open port 8443 increases the attack surface. Adversaries may probe it for known service vulnerabilities or exploit weak credentials.",
+      "business_impact": "Increased attack surface may contribute to unauthorized access or data exposure.",
+      "recommended_fix": "Review whether port 8443 needs to be publicly accessible. If not, block it at the firewall/security-group level.",
+      "fix_priority": 3,
+      "remediation_effort": "Medium",
+      "confidence": "High",
+      "references": [
+        "https://www.cisecurity.org/controls/",
+        "https://nvd.nist.gov/"
+      ],
+      "validation_steps": "After applying firewall rules, re-run the port scan and confirm port 8443 is no longer reachable from the internet.",
+      "category": "ports"
+    },
+    {
+      "id": "214f572c",
+      "name": "Misconfigured Header: Strict-Transport-Security",
+      "severity": "Low",
+      "affected_asset": "https://console.groq.com/keys",
+      "evidence": "Strict-Transport-Security: max-age=15552000 \u2014 max-age 15552000 is below recommended 6 months (15768000).",
+      "risk_explanation": "Forces HTTPS connections; prevents protocol downgrade attacks.",
+      "attacker_impact": "Without HSTS, visitors may connect over plain HTTP if the HTTPS URL is not known, exposing credentials and session tokens to network interception on untrusted networks such as public Wi-Fi.",
+      "business_impact": "Increases risk of client-side attacks that can compromise visitors or expose business data.",
+      "recommended_fix": "Add: Strict-Transport-Security: max-age=31536000; includeSubDomains; preload",
+      "fix_priority": 2,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-secure-headers/",
+        "https://securityheaders.com/",
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers"
+      ],
+      "validation_steps": "After updating your web server or application configuration, re-request https://console.groq.com/keys and confirm the 'Strict-Transport-Security' header is present with the recommended value. Use https://securityheaders.com/ for an independent check.",
+      "category": "headers"
+    },
+    {
+      "id": "8796fad3",
+      "name": "Missing Security Header: X-Content-Type-Options",
+      "severity": "Low",
+      "affected_asset": "https://console.groq.com/keys",
+      "evidence": "Header 'X-Content-Type-Options' was not returned in the HTTP response.",
+      "risk_explanation": "Prevents MIME-type sniffing attacks.",
+      "attacker_impact": "Without this header, older browsers may guess a file's content type, which could allow a malicious uploaded file to be interpreted as executable script.",
+      "business_impact": "Increases risk of client-side attacks that can compromise visitors or expose business data.",
+      "recommended_fix": "Add: X-Content-Type-Options: nosniff",
+      "fix_priority": 3,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-secure-headers/",
+        "https://securityheaders.com/",
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers"
+      ],
+      "validation_steps": "After updating your web server or application configuration, re-request https://console.groq.com/keys and confirm the 'X-Content-Type-Options' header is present with the recommended value. Use https://securityheaders.com/ for an independent check.",
+      "category": "headers"
+    },
+    {
+      "id": "8498d2e2",
+      "name": "No Rate-Limiting Headers Detected",
+      "severity": "Low",
+      "affected_asset": "https://console.groq.com/keys",
+      "evidence": "No X-RateLimit-* or Retry-After headers found in the API response.",
+      "risk_explanation": "The absence of rate-limiting headers suggests the API may not enforce request throttling.",
+      "attacker_impact": "Without rate limiting, an adversary can make unlimited automated requests for credential stuffing, scraping, or abuse.",
+      "business_impact": "Risk of API abuse, scraping, and credential stuffing attacks.",
+      "recommended_fix": "Implement rate limiting at the API gateway or application level. Return X-RateLimit-Limit, X-RateLimit-Remaining, and X-RateLimit-Reset headers so clients can self-throttle.",
+      "fix_priority": 3,
+      "remediation_effort": "Medium",
+      "confidence": "Low",
+      "references": [
+        "https://owasp.org/www-project-api-security/"
+      ],
+      "validation_steps": "After implementing rate limiting, confirm headers appear on repeated requests.",
+      "category": "api"
+    },
+    {
+      "id": "5fec6ee5",
+      "name": "Reflected Input in Response (Potential Reflection Point)",
+      "severity": "Low",
+      "affected_asset": "https://console.groq.com/keys/?q=SECTEST-REFLECTION-7x4z&s=SECTEST-REFLECTION-7x4z&search=SECTEST-REFLECTION-7x4z",
+      "evidence": "Safe test string 'SECTEST-REFLECTION-7x4z' was reflected in the page response (unencoded).",
+      "risk_explanation": "User-supplied input is echoed back in the HTTP response without apparent encoding. This is a characteristic pattern of reflected XSS vulnerabilities.",
+      "attacker_impact": "If input is not properly HTML-encoded before output, an adversary could craft a URL containing script code that executes in victims' browsers. This scan only confirms reflection \u2014 manual review is required to confirm XSS.",
+      "business_impact": "Potential for client-side attacks against users who visit crafted URLs.",
+      "recommended_fix": "HTML-encode all user-supplied input before rendering it in page output. Use your framework's built-in escaping (e.g., Jinja2 auto-escape, React JSX). Implement a Content-Security-Policy to reduce XSS impact.",
+      "fix_priority": 3,
+      "remediation_effort": "Medium",
+      "confidence": "Low",
+      "references": [
+        "https://owasp.org/www-community/attacks/xss/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html"
+      ],
+      "validation_steps": "After encoding fixes, confirm the test string is HTML-encoded in the response. Manual code review is recommended to confirm no XSS path exists.",
+      "category": "web"
+    },
+    {
+      "id": "ac60d4b8",
+      "name": "Missing Security Header: Referrer-Policy",
+      "severity": "Low",
+      "affected_asset": "https://console.groq.com/keys",
+      "evidence": "Header 'Referrer-Policy' was not returned in the HTTP response.",
+      "risk_explanation": "Controls how much referrer information is shared.",
+      "attacker_impact": "Without a Referrer-Policy, the browser may send the full URL (including query parameters that may contain tokens or personal data) to third-party sites in the Referer header.",
+      "business_impact": "Increases risk of client-side attacks that can compromise visitors or expose business data.",
+      "recommended_fix": "Add: Referrer-Policy: strict-origin-when-cross-origin",
+      "fix_priority": 4,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-secure-headers/",
+        "https://securityheaders.com/",
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers"
+      ],
+      "validation_steps": "After updating your web server or application configuration, re-request https://console.groq.com/keys and confirm the 'Referrer-Policy' header is present with the recommended value. Use https://securityheaders.com/ for an independent check.",
+      "category": "headers"
+    },
+    {
+      "id": "d30f9aa6",
+      "name": "Missing Security Header: Permissions-Policy",
+      "severity": "Low",
+      "affected_asset": "https://console.groq.com/keys",
+      "evidence": "Header 'Permissions-Policy' was not returned in the HTTP response.",
+      "risk_explanation": "Controls browser feature access (camera, microphone, geolocation).",
+      "attacker_impact": "Without a Permissions-Policy, third-party scripts loaded on the page may be able to silently activate device features such as the microphone or camera without explicit user consent.",
+      "business_impact": "Increases risk of client-side attacks that can compromise visitors or expose business data.",
+      "recommended_fix": "Add: Permissions-Policy: geolocation=(), microphone=(), camera=()",
+      "fix_priority": 4,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-secure-headers/",
+        "https://securityheaders.com/",
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers"
+      ],
+      "validation_steps": "After updating your web server or application configuration, re-request https://console.groq.com/keys and confirm the 'Permissions-Policy' header is present with the recommended value. Use https://securityheaders.com/ for an independent check.",
+      "category": "headers"
+    },
+    {
+      "id": "ae4f7cf3",
+      "name": "Missing Security Header: Cross-Origin-Resource-Policy",
+      "severity": "Low",
+      "affected_asset": "https://console.groq.com/keys",
+      "evidence": "Header 'Cross-Origin-Resource-Policy' was not returned in the HTTP response.",
+      "risk_explanation": "Controls which origins can load the resource.",
+      "attacker_impact": "The missing or misconfigured header weakens browser-level security controls, potentially enabling client-side attacks against site visitors.",
+      "business_impact": "Increases risk of client-side attacks that can compromise visitors or expose business data.",
+      "recommended_fix": "Add: Cross-Origin-Resource-Policy: same-site",
+      "fix_priority": 4,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-secure-headers/",
+        "https://securityheaders.com/",
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers"
+      ],
+      "validation_steps": "After updating your web server or application configuration, re-request https://console.groq.com/keys and confirm the 'Cross-Origin-Resource-Policy' header is present with the recommended value. Use https://securityheaders.com/ for an independent check.",
+      "category": "headers"
+    },
+    {
+      "id": "0e475266",
+      "name": "Missing Security Header: Cross-Origin-Embedder-Policy",
+      "severity": "Low",
+      "affected_asset": "https://console.groq.com/keys",
+      "evidence": "Header 'Cross-Origin-Embedder-Policy' was not returned in the HTTP response.",
+      "risk_explanation": "Prevents loading cross-origin resources without explicit permission.",
+      "attacker_impact": "The missing or misconfigured header weakens browser-level security controls, potentially enabling client-side attacks against site visitors.",
+      "business_impact": "Increases risk of client-side attacks that can compromise visitors or expose business data.",
+      "recommended_fix": "Add: Cross-Origin-Embedder-Policy: require-corp",
+      "fix_priority": 5,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-secure-headers/",
+        "https://securityheaders.com/",
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers"
+      ],
+      "validation_steps": "After updating your web server or application configuration, re-request https://console.groq.com/keys and confirm the 'Cross-Origin-Embedder-Policy' header is present with the recommended value. Use https://securityheaders.com/ for an independent check.",
+      "category": "headers"
+    },
+    {
+      "id": "69a0ada5",
+      "name": "Open Port: 80/HTTP",
+      "severity": "Informational",
+      "affected_asset": "console.groq.com:80",
+      "evidence": "TCP connection established to port 80 (HTTP).",
+      "risk_explanation": "Plain HTTP; enforce HTTPS redirect.",
+      "attacker_impact": "An open port 80 increases the attack surface. Adversaries may probe it for known service vulnerabilities or exploit weak credentials.",
+      "business_impact": "Increased attack surface may contribute to unauthorized access or data exposure.",
+      "recommended_fix": "Review whether port 80 needs to be publicly accessible. If not, block it at the firewall/security-group level.",
+      "fix_priority": 5,
+      "remediation_effort": "Medium",
+      "confidence": "High",
+      "references": [
+        "https://www.cisecurity.org/controls/",
+        "https://nvd.nist.gov/"
+      ],
+      "validation_steps": "After applying firewall rules, re-run the port scan and confirm port 80 is no longer reachable from the internet.",
+      "category": "ports"
+    },
+    {
+      "id": "7dbbbd56",
+      "name": "Open Port: 443/HTTPS",
+      "severity": "Informational",
+      "affected_asset": "console.groq.com:443",
+      "evidence": "TCP connection established to port 443 (HTTPS).",
+      "risk_explanation": "Expected for HTTPS; verify certificate is valid.",
+      "attacker_impact": "An open port 443 increases the attack surface. Adversaries may probe it for known service vulnerabilities or exploit weak credentials.",
+      "business_impact": "Increased attack surface may contribute to unauthorized access or data exposure.",
+      "recommended_fix": "Review whether port 443 needs to be publicly accessible. If not, block it at the firewall/security-group level.",
+      "fix_priority": 5,
+      "remediation_effort": "Medium",
+      "confidence": "High",
+      "references": [
+        "https://www.cisecurity.org/controls/",
+        "https://nvd.nist.gov/"
+      ],
+      "validation_steps": "After applying firewall rules, re-run the port scan and confirm port 443 is no longer reachable from the internet.",
+      "category": "ports"
+    },
+    {
+      "id": "4f64e510",
+      "name": "robots.txt Accessible",
+      "severity": "Informational",
+      "affected_asset": "https://console.groq.com/robots.txt",
+      "evidence": "HTTP 200 at https://console.groq.com/robots.txt.\nPreview:\nUser-agent: *\nAllow: /\nDisallow: /dashboard/\nDisallow: /settings/\nDisallow: /keys/\n\nSitemap: https://console.groq.com/sitemap.xml",
+      "risk_explanation": "robots.txt and sitemap.xml may reveal interesting internal paths, admin areas, or content that was intended to be hidden from search engines.",
+      "attacker_impact": "An adversary can use these files to discover paths that the owner intended to exclude from search engines, which may include admin areas or sensitive resources.",
+      "business_impact": "Minor information disclosure; useful for reconnaissance.",
+      "recommended_fix": "Review the paths disclosed in these files. Avoid listing sensitive paths in robots.txt \u2014 security through obscurity is not effective, and the Disallow entries are publicly readable.",
+      "fix_priority": 5,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-web-security-testing-guide/v42/4-Web_Application_Security_Testing/01-Information_Gathering/03-Review_Webserver_Metafiles_for_Information_Leakage"
+      ],
+      "validation_steps": "Review paths listed and ensure none expose sensitive resources.",
+      "category": "files"
+    },
+    {
+      "id": "95708fe7",
+      "name": "sitemap.xml Accessible",
+      "severity": "Informational",
+      "affected_asset": "https://console.groq.com/sitemap.xml",
+      "evidence": "HTTP 200 at https://console.groq.com/sitemap.xml.\nPreview:\n<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <url>\n    <loc>https://console.groq.com/docs/models</loc>\n    <lastmod>2018-10-20</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1</priority>\n  </url>\n  <url>\n    <loc>https://console.groq.com/docs/overview</loc>\n    <lastmod>2018-10-20</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1</priority>\n  </url>\n  <url>\n    <loc>https://console.groq.com/</loc>\n    <lastmod>2026",
+      "risk_explanation": "robots.txt and sitemap.xml may reveal interesting internal paths, admin areas, or content that was intended to be hidden from search engines.",
+      "attacker_impact": "An adversary can use these files to discover paths that the owner intended to exclude from search engines, which may include admin areas or sensitive resources.",
+      "business_impact": "Minor information disclosure; useful for reconnaissance.",
+      "recommended_fix": "Review the paths disclosed in these files. Avoid listing sensitive paths in robots.txt \u2014 security through obscurity is not effective, and the Disallow entries are publicly readable.",
+      "fix_priority": 5,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-web-security-testing-guide/v42/4-Web_Application_Security_Testing/01-Information_Gathering/03-Review_Webserver_Metafiles_for_Information_Leakage"
+      ],
+      "validation_steps": "Review paths listed and ensure none expose sensitive resources.",
+      "category": "files"
+    },
+    {
+      "id": "c97e2c1d",
+      "name": "API Endpoint Accessible Without Authentication",
+      "severity": "Informational",
+      "affected_asset": "https://console.groq.com/keys",
+      "evidence": "HTTP 200 returned without any authentication headers in the request.",
+      "risk_explanation": "The base API URL responds without requiring credentials. This may be intentional for public APIs.",
+      "attacker_impact": "Unauthenticated access to API if sensitive data is returned.",
+      "business_impact": "Verify this endpoint is intentionally public and returns only non-sensitive data.",
+      "recommended_fix": "If this endpoint should require authentication, add appropriate auth middleware.",
+      "fix_priority": 5,
+      "remediation_effort": "Medium",
+      "confidence": "Low",
+      "references": [
+        "https://owasp.org/www-project-api-security/"
+      ],
+      "validation_steps": "Review whether the endpoint requires authentication based on the data it returns.",
+      "category": "api"
+    }
+  ]
+}

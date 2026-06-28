@@ -1,0 +1,197 @@
+{
+  "meta": {
+    "scan_id": "c1a8fc3c-eb5a-4520-90c4-391392098bbb",
+    "target": "https://business.google.com/in/business-profile/?ppsrc=GPDA2&gmbsrc=ww-ww-ot-gs-z-gmb-l-z-h~z-ogb-u",
+    "target_normalized": "https://business.google.com/in/business-profile/?ppsrc=GPDA2&gmbsrc=ww-ww-ot-gs-z-gmb-l-z-h~z-ogb-u",
+    "target_type": "website",
+    "started_at": "2026-06-27T17:23:46.903536+00:00",
+    "completed_at": "2026-06-27T17:23:58.550400+00:00",
+    "status": "completed",
+    "risk_level": "High",
+    "risk_score": 33
+  },
+  "summary": {
+    "critical": 0,
+    "high": 1,
+    "medium": 0,
+    "low": 3,
+    "informational": 4,
+    "total": 8
+  },
+  "technologies": [
+    "Server: ESF"
+  ],
+  "open_ports": [
+    {
+      "port": 80,
+      "service": "HTTP",
+      "risk": "Plain HTTP; enforce HTTPS redirect."
+    },
+    {
+      "port": 443,
+      "service": "HTTPS",
+      "risk": "Expected for HTTPS; verify certificate is valid."
+    }
+  ],
+  "certificate": null,
+  "findings": [
+    {
+      "id": "ca04111c",
+      "name": "TLS Certificate Could Not Be Retrieved",
+      "severity": "High",
+      "affected_asset": "https://business.google.com/in/business-profile/?ppsrc=GPDA2&gmbsrc=ww-ww-ot-gs-z-gmb-l-z-h~z-ogb-u",
+      "evidence": "SSL handshake failed or certificate could not be parsed.",
+      "risk_explanation": "A failed TLS handshake may indicate a misconfigured or invalid certificate.",
+      "attacker_impact": "Visitors cannot establish a secure encrypted connection, leaving data in transit exposed. Browsers will display security warnings.",
+      "business_impact": "Users will see browser security warnings, causing distrust and traffic loss.",
+      "recommended_fix": "Verify the certificate is valid, correctly installed, and the chain is complete.",
+      "fix_priority": 1,
+      "remediation_effort": "Medium",
+      "confidence": "Medium",
+      "references": [
+        "https://letsencrypt.org/docs/"
+      ],
+      "validation_steps": "Re-check TLS using https://www.ssllabs.com/ssltest/ after fixing.",
+      "category": "tls"
+    },
+    {
+      "id": "13713c70",
+      "name": "No Rate-Limiting Headers Detected",
+      "severity": "Low",
+      "affected_asset": "https://business.google.com/in/business-profile/?ppsrc=GPDA2&gmbsrc=ww-ww-ot-gs-z-gmb-l-z-h~z-ogb-u",
+      "evidence": "No X-RateLimit-* or Retry-After headers found in the API response.",
+      "risk_explanation": "The absence of rate-limiting headers suggests the API may not enforce request throttling.",
+      "attacker_impact": "Without rate limiting, an adversary can make unlimited automated requests for credential stuffing, scraping, or abuse.",
+      "business_impact": "Risk of API abuse, scraping, and credential stuffing attacks.",
+      "recommended_fix": "Implement rate limiting at the API gateway or application level. Return X-RateLimit-Limit, X-RateLimit-Remaining, and X-RateLimit-Reset headers so clients can self-throttle.",
+      "fix_priority": 3,
+      "remediation_effort": "Medium",
+      "confidence": "Low",
+      "references": [
+        "https://owasp.org/www-project-api-security/"
+      ],
+      "validation_steps": "After implementing rate limiting, confirm headers appear on repeated requests.",
+      "category": "api"
+    },
+    {
+      "id": "fe69903f",
+      "name": "Missing Security Header: Referrer-Policy",
+      "severity": "Low",
+      "affected_asset": "https://business.google.com/in/business-profile/?ppsrc=GPDA2&gmbsrc=ww-ww-ot-gs-z-gmb-l-z-h~z-ogb-u",
+      "evidence": "Header 'Referrer-Policy' was not returned in the HTTP response.",
+      "risk_explanation": "Controls how much referrer information is shared.",
+      "attacker_impact": "Without a Referrer-Policy, the browser may send the full URL (including query parameters that may contain tokens or personal data) to third-party sites in the Referer header.",
+      "business_impact": "Increases risk of client-side attacks that can compromise visitors or expose business data.",
+      "recommended_fix": "Add: Referrer-Policy: strict-origin-when-cross-origin",
+      "fix_priority": 4,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-secure-headers/",
+        "https://securityheaders.com/",
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers"
+      ],
+      "validation_steps": "After updating your web server or application configuration, re-request https://business.google.com/in/business-profile/?ppsrc=GPDA2&gmbsrc=ww-ww-ot-gs-z-gmb-l-z-h~z-ogb-u and confirm the 'Referrer-Policy' header is present with the recommended value. Use https://securityheaders.com/ for an independent check.",
+      "category": "headers"
+    },
+    {
+      "id": "e8b76c69",
+      "name": "Missing Security Header: Cross-Origin-Embedder-Policy",
+      "severity": "Low",
+      "affected_asset": "https://business.google.com/in/business-profile/?ppsrc=GPDA2&gmbsrc=ww-ww-ot-gs-z-gmb-l-z-h~z-ogb-u",
+      "evidence": "Header 'Cross-Origin-Embedder-Policy' was not returned in the HTTP response.",
+      "risk_explanation": "Prevents loading cross-origin resources without explicit permission.",
+      "attacker_impact": "The missing or misconfigured header weakens browser-level security controls, potentially enabling client-side attacks against site visitors.",
+      "business_impact": "Increases risk of client-side attacks that can compromise visitors or expose business data.",
+      "recommended_fix": "Add: Cross-Origin-Embedder-Policy: require-corp",
+      "fix_priority": 5,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-secure-headers/",
+        "https://securityheaders.com/",
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers"
+      ],
+      "validation_steps": "After updating your web server or application configuration, re-request https://business.google.com/in/business-profile/?ppsrc=GPDA2&gmbsrc=ww-ww-ot-gs-z-gmb-l-z-h~z-ogb-u and confirm the 'Cross-Origin-Embedder-Policy' header is present with the recommended value. Use https://securityheaders.com/ for an independent check.",
+      "category": "headers"
+    },
+    {
+      "id": "3060b7a2",
+      "name": "Open Port: 80/HTTP",
+      "severity": "Informational",
+      "affected_asset": "business.google.com:80",
+      "evidence": "TCP connection established to port 80 (HTTP).",
+      "risk_explanation": "Plain HTTP; enforce HTTPS redirect.",
+      "attacker_impact": "An open port 80 increases the attack surface. Adversaries may probe it for known service vulnerabilities or exploit weak credentials.",
+      "business_impact": "Increased attack surface may contribute to unauthorized access or data exposure.",
+      "recommended_fix": "Review whether port 80 needs to be publicly accessible. If not, block it at the firewall/security-group level.",
+      "fix_priority": 5,
+      "remediation_effort": "Medium",
+      "confidence": "High",
+      "references": [
+        "https://www.cisecurity.org/controls/",
+        "https://nvd.nist.gov/"
+      ],
+      "validation_steps": "After applying firewall rules, re-run the port scan and confirm port 80 is no longer reachable from the internet.",
+      "category": "ports"
+    },
+    {
+      "id": "9fffc64e",
+      "name": "Open Port: 443/HTTPS",
+      "severity": "Informational",
+      "affected_asset": "business.google.com:443",
+      "evidence": "TCP connection established to port 443 (HTTPS).",
+      "risk_explanation": "Expected for HTTPS; verify certificate is valid.",
+      "attacker_impact": "An open port 443 increases the attack surface. Adversaries may probe it for known service vulnerabilities or exploit weak credentials.",
+      "business_impact": "Increased attack surface may contribute to unauthorized access or data exposure.",
+      "recommended_fix": "Review whether port 443 needs to be publicly accessible. If not, block it at the firewall/security-group level.",
+      "fix_priority": 5,
+      "remediation_effort": "Medium",
+      "confidence": "High",
+      "references": [
+        "https://www.cisecurity.org/controls/",
+        "https://nvd.nist.gov/"
+      ],
+      "validation_steps": "After applying firewall rules, re-run the port scan and confirm port 443 is no longer reachable from the internet.",
+      "category": "ports"
+    },
+    {
+      "id": "61313281",
+      "name": "robots.txt Accessible",
+      "severity": "Informational",
+      "affected_asset": "https://business.google.com/robots.txt",
+      "evidence": "HTTP 200 at https://business.google.com/robots.txt.\nPreview:\nUser-agent: *\nSitemap: https://business.google.com/sitemaps/sitemap.xml\nSitemap: https://business.google.com/sitemaps/awg/sitemap.xml\nSitemap: https://business.google.com/sitemaps/twg/sitemap.xml\nAllow: /$\nAllow: /create$\nAllow: /website/\nAllow: /v/\nAllow: /advisors/\nAllow: /favicon.ico\nAllow: /sitemaps/\nAllow: /static/\n\nAllow: /aunz/\nAllow: /ar-all/\nAllow: /br/\nAllow: /ca-en/\nAllow: /ca-fr/\nAllow: /cn/\nAllow: /cz/\nAllow: /de/\nAllow: /en-all/\nAllow: /es-all/\nAllow: /es/\nAllow: /fr/\nAllow: /id/\nA",
+      "risk_explanation": "robots.txt and sitemap.xml may reveal interesting internal paths, admin areas, or content that was intended to be hidden from search engines.",
+      "attacker_impact": "An adversary can use these files to discover paths that the owner intended to exclude from search engines, which may include admin areas or sensitive resources.",
+      "business_impact": "Minor information disclosure; useful for reconnaissance.",
+      "recommended_fix": "Review the paths disclosed in these files. Avoid listing sensitive paths in robots.txt \u2014 security through obscurity is not effective, and the Disallow entries are publicly readable.",
+      "fix_priority": 5,
+      "remediation_effort": "Low",
+      "confidence": "High",
+      "references": [
+        "https://owasp.org/www-project-web-security-testing-guide/v42/4-Web_Application_Security_Testing/01-Information_Gathering/03-Review_Webserver_Metafiles_for_Information_Leakage"
+      ],
+      "validation_steps": "Review paths listed and ensure none expose sensitive resources.",
+      "category": "files"
+    },
+    {
+      "id": "11ca8744",
+      "name": "API Endpoint Accessible Without Authentication",
+      "severity": "Informational",
+      "affected_asset": "https://business.google.com/in/business-profile/?ppsrc=GPDA2&gmbsrc=ww-ww-ot-gs-z-gmb-l-z-h~z-ogb-u",
+      "evidence": "HTTP 200 returned without any authentication headers in the request.",
+      "risk_explanation": "The base API URL responds without requiring credentials. This may be intentional for public APIs.",
+      "attacker_impact": "Unauthenticated access to API if sensitive data is returned.",
+      "business_impact": "Verify this endpoint is intentionally public and returns only non-sensitive data.",
+      "recommended_fix": "If this endpoint should require authentication, add appropriate auth middleware.",
+      "fix_priority": 5,
+      "remediation_effort": "Medium",
+      "confidence": "Low",
+      "references": [
+        "https://owasp.org/www-project-api-security/"
+      ],
+      "validation_steps": "Review whether the endpoint requires authentication based on the data it returns.",
+      "category": "api"
+    }
+  ]
+}

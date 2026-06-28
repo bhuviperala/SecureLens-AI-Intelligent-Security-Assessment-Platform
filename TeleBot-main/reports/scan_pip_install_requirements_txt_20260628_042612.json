@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "scan_id": "80163048-2e25-4eee-b5f1-7c593be71d47",
+    "target": "https://pip install requirements.txt",
+    "target_normalized": "https://pip install requirements.txt",
+    "target_type": "website",
+    "started_at": "2026-06-28T04:26:12.588090+00:00",
+    "completed_at": "2026-06-28T04:26:12.732812+00:00",
+    "status": "completed",
+    "risk_level": "High",
+    "risk_score": 20
+  },
+  "summary": {
+    "critical": 0,
+    "high": 1,
+    "medium": 0,
+    "low": 0,
+    "informational": 0,
+    "total": 1
+  },
+  "technologies": [],
+  "open_ports": [],
+  "certificate": null,
+  "findings": [
+    {
+      "id": "d392d1a5",
+      "name": "TLS Certificate Could Not Be Retrieved",
+      "severity": "High",
+      "affected_asset": "https://pip install requirements.txt",
+      "evidence": "SSL handshake failed or certificate could not be parsed.",
+      "risk_explanation": "A failed TLS handshake may indicate a misconfigured or invalid certificate.",
+      "attacker_impact": "Visitors cannot establish a secure encrypted connection, leaving data in transit exposed. Browsers will display security warnings.",
+      "business_impact": "Users will see browser security warnings, causing distrust and traffic loss.",
+      "recommended_fix": "Verify the certificate is valid, correctly installed, and the chain is complete.",
+      "fix_priority": 1,
+      "remediation_effort": "Medium",
+      "confidence": "Medium",
+      "references": [
+        "https://letsencrypt.org/docs/"
+      ],
+      "validation_steps": "Re-check TLS using https://www.ssllabs.com/ssltest/ after fixing.",
+      "category": "tls"
+    }
+  ]
+}
